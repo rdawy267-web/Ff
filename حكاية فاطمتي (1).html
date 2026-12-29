@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>حكاية فاطمتي</title>
+    <!-- استدعاء خطوط عربية فاخرة: Amiri و Noto Naskh Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS للتخطيط المتجاوب السريع -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* متغيرات الهوية البصرية */
+        :root {
+            --bg-midnight: #07040a;
+            --bg-burgundy: #2d0a1a;
+            --bg-velvet: #1e0c29;
+            --blush-pink: #f4b6c2;
+            --blush-deep: #d97a90;
+            --champagne-gold: #d4af37;
+            --gold-soft: rgba(212, 175, 55, 0.35);
+            --pink-glow: rgba(244, 182, 194, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--bg-midnight);
+            color: #fdf6f8;
+            font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+            user-select: none;
+        }
+
+        /* الخلفية السينمائية متعددة الطبقات مع إضاءة ضبابية ناعمة */
+        .cinematic-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse at 20% 25%, rgba(45, 10, 26, 0.85) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 75%, rgba(30, 12, 41, 0.9) 0%, transparent 60%),
+                radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.06) 0%, transparent 45%),
+                linear-gradient(160deg, #07040a 0%, #140614 45%, #1e0c29 75%, #07040a 100%);
+            animation: ambientShift 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes ambientShift {
+            0% { filter: brightness(0.95) saturate(1); }
+            100% { filter: brightness(1.08) saturate(1.12); }
+        }
+
+        /* طبقة الكانفاس لتساقط بتلات الورد وجزيئات الضوء */
+        #atmosphere-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* ورود الزوايا الناعمة */
+        .corner-rose {
+            position: fixed;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0.22;
+            filter: drop-shadow(0 0 18px rgba(244, 182, 194, 0.2));
+            transition: opacity 1.5s ease;
+        }
+        .corner-rose.top-right { top: -24px; right: -24px; width: clamp(130px, 24vw, 240px); }
+        .corner-rose.top-left { top: -24px; left: -24px; width: clamp(130px, 24vw, 240px); transform: scaleX(-1); }
+        .corner-rose.bottom-right { bottom: -28px; right: -28px; width: clamp(140px, 25vw, 260px); transform: scaleY(-1); }
+        .corner-rose.bottom-left { bottom: -28px; left: -28px; width: clamp(140px, 25vw, 260px); transform: scale(-1, -1); }
+
+        /* الشاشات المستقلة مع انتقالات سينمائية */
+        .screen {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: scale(1.03);
+            transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+                        visibility 1.4s;
+        }
+
+        .screen.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+
+        /* الخط الشاعري للعناوين والرسالة */
+        .font-amiri {
+            font-family: 'Amiri', serif;
+        }
+
+        /* البطاقة الزجاجية الفاخرة (Glassmorphism) */
+        .glass-card {
+            background: linear-gradient(145deg, rgba(28, 10, 26, 0.62) 0%, rgba(12, 6, 16, 0.78) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.65),
+                0 0 40px rgba(244, 182, 194, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12),
+                inset 0 0 24px rgba(45, 10, 26, 0.4);
+        }
+
+        /* الزر الزجاجي الفاخر */
+        .luxury-btn {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(244, 182, 194, 0.14) 0%, rgba(212, 175, 55, 0.12) 100%);
+            border: 1px solid rgba(244, 182, 194, 0.42);
+            color: #fff5f7;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 22px rgba(244, 182, 194, 0.15);
+            transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+        }
+
+        .luxury-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+            transition: left 0.8s ease;
+        }
+
+        .luxury-btn:hover {
+            transform: translateY(-2px);
+            border-color: rgba(212, 175, 55, 0.72);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 28px rgba(212, 175, 55, 0.28);
+        }
+
+        .luxury-btn:hover::before {
+            left: 100%;
+        }
+
+        .luxury-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .luxury-btn:disabled {
+            opacity: 0.32;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* بريق النص الذهبي الوردي */
+        .shimmer-text {
+            background: linear-gradient(120deg, #f4b6c2 0%, #fff0f3 30%, #d4af37 55%, #f4b6c2 80%, #fff0f3 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShimmer 7s linear infinite;
+            filter: drop-shadow(0 0 18px rgba(244, 182, 194, 0.35));
+        }
+
+        @keyframes textShimmer {
+            to { background-position: 220% center; }
+        }
+
+        /* حركة الفيونكة ثلاثية الأبعاد */
+        .bow-container {
+            position: relative;
+            filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 28px rgba(244, 182, 194, 0.28));
+            animation: gentleFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(0.8deg); }
+        }
+
+        /* حركات الفراشات ثلاثية الأبعاد (رفرفة الأجنحة) */
+        .butterfly {
+            position: absolute;
+            pointer-events: none;
+            transform-style: preserve-3d;
+            filter: drop-shadow(0 0 10px rgba(244, 182, 194, 0.55));
+        }
+
+        .wing-left {
+            transform-origin: 50% 50%;
+            animation: flapLeft 0.52s ease-in-out infinite alternate;
+        }
+
+        .wing-right {
+            transform-origin: 50% 50%;
+            animation: flapRight 0.52s ease-in-out infinite alternate;
+        }
+
+        @keyframes flapLeft {
+            0% { transform: rotateY(0deg) scaleX(1); }
+            100% { transform: rotateY(68deg) scaleX(0.45); }
+        }
+
+        @keyframes flapRight {
+            0% { transform: rotateY(0deg) scaleX(1); }
+            100% { transform: rotateY(-68deg) scaleX(0.45); }
+        }
+
+        /* مسارات طيران الفراشات في شاشة البداية */
+        .bf-orbit-1 {
+            top: -18px;
+            right: -28px;
+            animation: bfDrift1 7s ease-in-out infinite;
+        }
+        .bf-orbit-2 {
+            bottom: 8px;
+            left: -34px;
+            animation: bfDrift2 8.5s ease-in-out infinite;
+        }
+        .bf-orbit-3 {
+            top: 20px;
+            left: 5%;
+            animation: bfDrift3 10s ease-in-out infinite;
+        }
+
+        @keyframes bfDrift1 {
+            0%, 100% { transform: translate(0, 0) rotate(-14deg) scale(0.95); }
+            33% { transform: translate(22px, -20px) rotate(8deg) scale(1.05); }
+            66% { transform: translate(-10px, -12px) rotate(-20deg) scale(0.9); }
+        }
+        @keyframes bfDrift2 {
+            0%, 100% { transform: translate(0, 0) rotate(16deg) scale(0.85); }
+            50% { transform: translate(-24px, -28px) rotate(-10deg) scale(1); }
+        }
+        @keyframes bfDrift3 {
+            0%, 100% { transform: translate(0, 0) rotate(10deg) scale(0.75); }
+            50% { transform: translate(35px, -18px) rotate(22deg) scale(0.88); }
+        }
+
+        /* الفراشة الطائرة نحو الفيونكة في شاشة الخاتمة */
+        .finale-butterfly-flight {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .screen.active .finale-butterfly-flight {
+            animation: flyToBow 3.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards,
+                       hoverNearBow 5s ease-in-out 3.8s infinite;
+        }
+
+        @keyframes flyToBow {
+            0% {
+                opacity: 0;
+                transform: translate(-180px, 140px) rotate(35deg) scale(1.1);
+            }
+            20% {
+                opacity: 1;
+            }
+            60% {
+                transform: translate(55px, -25px) rotate(-12deg) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(38px, -42px) rotate(-18deg) scale(0.85);
+            }
+        }
+        @keyframes hoverNearBow {
+            0%, 100% { transform: translate(38px, -42px) rotate(-18deg) scale(0.85); }
+            50% { transform: translate(44px, -50px) rotate(-12deg) scale(0.9); }
+        }
+
+        /* ظهور تدريجي للنصوص */
+        .fade-up-item {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 1.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .fade-up-item.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* انتقال مقاطع الرسالة */
+        .chapter-content {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .chapter-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* مؤشر تقدم الفصول */
+        .progress-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: rgba(244, 182, 194, 0.25);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transition: all 0.5s ease;
+        }
+        .progress-dot.active {
+            width: 26px;
+            background: linear-gradient(90deg, #f4b6c2, #d4af37);
+            box-shadow: 0 0 12px rgba(244, 182, 194, 0.55);
+        }
+
+        /* قلوب مضيئة تظهر بهدوء وندرة */
+        .subtle-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 3;
+            color: rgba(244, 182, 194, 0.55);
+            filter: drop-shadow(0 0 10px rgba(244, 182, 194, 0.45));
+            animation: floatHeart 6s ease-out forwards;
+        }
+        @keyframes floatHeart {
+            0% { opacity: 0; transform: translateY(0) scale(0.6); }
+            20% { opacity: 0.7; }
+            100% { opacity: 0; transform: translateY(-110px) scale(1.1); }
+        }
+
+        /* موجات زر الصوت */
+        .sound-bar {
+            width: 2.5px;
+            height: 12px;
+            border-radius: 99px;
+            background: #f4b6c2;
+            transition: height 0.3s ease;
+        }
+        .audio-playing .sound-bar:nth-child(1) { animation: soundWave 0.9s ease-in-out infinite; }
+        .audio-playing .sound-bar:nth-child(2) { animation: soundWave 0.9s ease-in-out 0.2s infinite; }
+        .audio-playing .sound-bar:nth-child(3) { animation: soundWave 0.9s ease-in-out 0.4s infinite; }
+        @keyframes soundWave {
+            0%, 100% { height: 5px; opacity: 0.6; }
+            50% { height: 14px; opacity: 1; }
+        }
+        .audio-muted .sound-bar {
+            height: 4px !important;
+            opacity: 0.45;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الخلفية السينمائية -->
+    <div class="cinematic-bg"></div>
+
+    <!-- كانفاس البتلات الوردية وجزيئات الضوء -->
+    <canvas id="atmosphere-canvas"></canvas>
+
+    <!-- ورود ناعمة تزين أطراف الشاشة -->
+    <svg class="corner-rose top-right" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <defs>
+            <radialGradient id="roseGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#f4b6c2" stop-opacity="0.9"/>
+                <stop offset="65%" stop-color="#9b3a56" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#2d0a1a" stop-opacity="0"/>
+            </radialGradient>
+        </defs>
+        <path d="M180,20 C140,10 110,40 120,75 C85,60 55,90 75,125 C40,115 20,145 50,170" stroke="#d4af37" stroke-opacity="0.4" stroke-width="1" fill="none"/>
+        <circle cx="155" cy="45" r="38" fill="url(#roseGrad)"/>
+        <path d="M155,20 C172,22 180,40 170,56 C158,72 135,68 130,50 C126,34 140,18 155,20 Z" stroke="#f4b6c2" stroke-opacity="0.55" stroke-width="1" fill="none"/>
+        <path d="M155,28 C166,30 170,42 163,52 C155,61 141,58 138,47 C136,36 146,27 155,28 Z" stroke="#f4b6c2" stroke-opacity="0.45" stroke-width="0.9" fill="none"/>
+        <circle cx="105" cy="85" r="24" fill="url(#roseGrad)" opacity="0.7"/>
+        <circle cx="70" cy="135" r="18" fill="url(#roseGrad)" opacity="0.5"/>
+    </svg>
+    <svg class="corner-rose top-left" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <circle cx="155" cy="45" r="38" fill="url(#roseGrad)"/>
+        <path d="M155,20 C172,22 180,40 170,56 C158,72 135,68 130,50 C126,34 140,18 155,20 Z" stroke="#f4b6c2" stroke-opacity="0.5" stroke-width="1" fill="none"/>
+        <circle cx="105" cy="85" r="22" fill="url(#roseGrad)" opacity="0.65"/>
+    </svg>
+    <svg class="corner-rose bottom-right" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <circle cx="155" cy="45" r="38" fill="url(#roseGrad)"/>
+        <path d="M155,20 C172,22 180,40 170,56 C158,72 135,68 130,50 C126,34 140,18 155,20 Z" stroke="#f4b6c2" stroke-opacity="0.45" stroke-width="1" fill="none"/>
+        <circle cx="100" cy="90" r="20" fill="url(#roseGrad)" opacity="0.55"/>
+    </svg>
+    <svg class="corner-rose bottom-left" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <circle cx="155" cy="45" r="38" fill="url(#roseGrad)"/>
+        <path d="M155,20 C172,22 180,40 170,56 C158,72 135,68 130,50 C126,34 140,18 155,20 Z" stroke="#f4b6c2" stroke-opacity="0.45" stroke-width="1" fill="none"/>
+        <circle cx="100" cy="90" r="20" fill="url(#roseGrad)" opacity="0.55"/>
+    </svg>
+
+    <!-- تعريفات SVG مشتركة للفيونكة والفراشات -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <!-- تدرجات الحرير الوردي ثلاثية الأبعاد للفيونكة -->
+            <linearGradient id="silkMain" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffd9e2"/>
+                <stop offset="35%" stop-color="#f4b6c2"/>
+                <stop offset="70%" stop-color="#cf6f87"/>
+                <stop offset="100%" stop-color="#8b324a"/>
+            </linearGradient>
+            <linearGradient id="silkShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#8b324a"/>
+                <stop offset="50%" stop-color="#5c1d31"/>
+                <stop offset="100%" stop-color="#380f1e"/>
+            </linearGradient>
+            <linearGradient id="silkHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.05"/>
+                <stop offset="50%" stop-color="#fff0f4" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05"/>
+            </linearGradient>
+            <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f5e2a8"/>
+                <stop offset="50%" stop-color="#d4af37"/>
+                <stop offset="100%" stop-color="#9a781c"/>
+            </linearGradient>
+            <!-- تدرج أجنحة الفراشة -->
+            <radialGradient id="wingGrad" cx="40%" cy="40%" r="70%">
+                <stop offset="0%" stop-color="#fff1f5" stop-opacity="0.95"/>
+                <stop offset="45%" stop-color="#f4b6c2" stop-opacity="0.9"/>
+                <stop offset="85%" stop-color="#c86b85" stop-opacity="0.75"/>
+                <stop offset="100%" stop-color="#6e243a" stop-opacity="0.6"/>
+            </radialGradient>
+        </defs>
+    </svg>
+
+    <!-- زر التحكم بالموسيقى الهادئة (لا يعمل تلقائياً) -->
+    <button id="audio-toggle" class="fixed top-5 left-5 z-50 luxury-btn audio-muted flex items-center gap-2.5 px-4 py-2.5 rounded-full text-sm" aria-label="تشغيل أو إيقاف موسيقى البيانو">
+        <span class="flex items-end gap-1 h-4" aria-hidden="true">
+            <span class="sound-bar"></span>
+            <span class="sound-bar"></span>
+            <span class="sound-bar"></span>
+        </span>
+        <span id="audio-label" class="font-amiri tracking-wide text-pink-100">موسيقى هادئة</span>
+    </button>
+
+    <!-- ================= الشاشة 1: شاشة البداية السينمائية ================= -->
+    <section id="screen-intro" class="screen active text-center">
+        <div class="relative flex flex-col items-center max-w-xl w-full">
+
+            <!-- الفيونكة الوردية ثلاثية الأبعاد مع الفراشات المحيطة -->
+            <div class="relative mb-8 sm:mb-10 bow-container">
+                <!-- فراشة 1 -->
+                <svg class="butterfly bf-orbit-1 w-11 h-11 sm:w-14 sm:h-14" viewBox="0 0 64 64">
+                    <g class="wing-left">
+                        <path d="M32 32 C22 10, 4 12, 8 28 C10 38, 22 40, 32 34 Z" fill="url(#wingGrad)"/>
+                        <path d="M32 34 C22 38, 12 48, 18 56 C24 60, 30 48, 32 36 Z" fill="url(#wingGrad)" opacity="0.88"/>
+                    </g>
+                    <g class="wing-right">
+                        <path d="M32 32 C42 10, 60 12, 56 28 C54 38, 42 40, 32 34 Z" fill="url(#wingGrad)"/>
+                        <path d="M32 34 C42 38, 52 48, 46 56 C40 60, 34 48, 32 36 Z" fill="url(#wingGrad)" opacity="0.88"/>
+                    </g>
+                    <ellipse cx="32" cy="34" rx="1.6" ry="10" fill="#fce8ee"/>
+                </svg>
+                <!-- فراشة 2 -->
+                <svg class="butterfly bf-orbit-2 w-9 h-9 sm:w-11 sm:h-11" viewBox="0 0 64 64">
+                    <g class="wing-left">
+                        <path d="M32 32 C22 10, 4 12, 8 28 C10 38, 22 40, 32 34 Z" fill="url(#wingGrad)"/>
+                        <path d="M32 34 C22 38, 12 48, 18 56 C24 60, 30 48, 32 36 Z" fill="url(#wingGrad)" opacity="0.88"/>
+                    </g>
+                    <g class="wing-right">
+                        <path d="M32 32 C42 10, 60 12, 56 28 C54 38, 42 40, 32 34 Z" fill="url(#wingGrad)"/>
+                        <path d="M32 34 C42 38, 52 48, 46 56 C40 60, 34 48, 32 36 Z" fill="url(#wingGrad)" opacity="0.88"/>
+                    </g>
+                    <ellipse cx="32" cy="34" rx="1.6" ry="10" fill="#fce8ee"/>
+                </svg>
+                <!-- فراشة 3 -->
+                <svg class="butterfly bf-orbit-3 w-7 h-7 sm:w-9 sm:h-9" viewBox="0 0 64 64">
+                    <g class="wing-left">
+                        <path d="M32 32 C22 10, 4 12, 8 28 C10 38, 22 40, 32 34 Z" fill="url(#wingGrad)"/>
+                    </g>
+                    <g class="wing-right">
+                        <path d="M32 32 C42 10, 60 12, 56 28 C54 38, 42 40, 32 34 Z" fill="url(#wingGrad)"/>
+                    </g>
+                    <ellipse cx="32" cy="34" rx="1.5" ry="9" fill="#fce8ee"/>
+                </svg>
+
+                <!-- الفيونكة الحريرية -->
+                <svg class="w-48 h-40 sm:w-64 sm:h-52" viewBox="0 0 260 210" fill="none">
+                    <!-- الأشرطة المتدلية (الظل الخلفي) -->
+                    <path d="M120 105 C104 140, 82 170, 62 196 L88 184 L96 202 C110 172, 122 142, 130 112 Z" fill="url(#silkShadow)"/>
+                    <path d="M140 105 C156 140, 178 170, 198 196 L172 184 L164 202 C150 172, 138 142, 130 112 Z" fill="url(#silkShadow)"/>
+                    <!-- الأشرطة الأمامية -->
+                    <path d="M122 105 C108 136, 86 168, 66 192 L89 181 L96 197 C109 169, 122 138, 129 109 Z" fill="url(#silkMain)"/>
+                    <path d="M138 105 C152 136, 174 168, 194 192 L171 181 L164 197 C151 169, 138 138, 131 109 Z" fill="url(#silkMain)"/>
+                    <!-- الحلقات الخلفية الداكنة -->
+                    <path d="M124 92 C82 42, 26 48, 30 92 C34 134, 86 130, 124 106 Z" fill="url(#silkShadow)"/>
+                    <path d="M136 92 C178 42, 234 48, 230 92 C226 134, 174 130, 136 106 Z" fill="url(#silkShadow)"/>
+                    <!-- الحلقة اليسرى الأمامية -->
+                    <path d="M122 88 C78 28, 18 34, 24 84 C30 130, 82 126, 122 100 Z" fill="url(#silkMain)"/>
+                    <path d="M116 90 C80 48, 36 52, 40 86 C43 114, 82 114, 116 96 Z" fill="url(#silkHighlight)"/>
+                    <path d="M122 88 C78 28, 18 34, 24 84" stroke="url(#goldTrim)" stroke-width="0.9" stroke-opacity="0.55" fill="none"/>
+                    <!-- الحلقة اليمنى الأمامية -->
+                    <path d="M138 88 C182 28, 242 34, 236 84 C230 130, 178 126, 138 100 Z" fill="url(#silkMain)"/>
+                    <path d="M144 90 C180 48, 224 52, 220 86 C217 114, 178 114, 144 96 Z" fill="url(#silkHighlight)"/>
+                    <path d="M138 88 C182 28, 242 34, 236 84" stroke="url(#goldTrim)" stroke-width="0.9" stroke-opacity="0.55" fill="none"/>
+                    <!-- العقدة المركزية -->
+                    <rect x="112" y="76" width="36" height="36" rx="14" fill="url(#silkShadow)"/>
+                    <rect x="114" y="74" width="32" height="34" rx="13" fill="url(#silkMain)"/>
+                    <ellipse cx="130" cy="84" rx="12" ry="6" fill="url(#silkHighlight)"/>
+                    <rect x="114" y="74" width="32" height="34" rx="13" stroke="url(#goldTrim)" stroke-width="0.8" stroke-opacity="0.5" fill="none"/>
+                </svg>
+            </div>
+
+            <!-- عنوان صغير هادئ -->
+            <p class="font-amiri text-sm sm:text-base tracking-widest text-amber-200/70 mb-4 fade-up-item" id="intro-subtitle">
+                حكاية فاطمتي
+            </p>
+
+            <!-- النص الترحيبي المتدرج -->
+            <h1 id="intro-text" class="font-amiri text-2xl sm:text-4xl leading-relaxed text-pink-50/95 mb-10 px-4 fade-up-item">
+                هناك شيء صغير أريد أن يصل إلى قلبكِ...
+            </h1>
+
+            <!-- زر الدخول -->
+            <button id="btn-open" class="luxury-btn px-8 py-3.5 sm:px-10 sm:py-4 rounded-full text-lg sm:text-xl font-amiri fade-up-item">
+                افتحي عالمكِ الصغير 🤍
+            </button>
+        </div>
+    </section>
+
+    <!-- ================= الشاشة 2: عرض الرسالة المتتابع ================= -->
+    <section id="screen-message" class="screen">
+        <div class="w-full max-w-2xl flex flex-col items-center">
+            <!-- شريط تقدم الفصول -->
+            <div id="progress-dots" class="flex items-center gap-2.5 mb-6" aria-label="تقدم القراءة"></div>
+
+            <!-- البطاقة الزجاجية لعرض كل مقطع -->
+            <div class="glass-card rounded-3xl w-full p-7 sm:p-11 min-h-[260px] sm:min-h-[300px] flex flex-col justify-between relative overflow-hidden">
+                <!-- زخرفة ذهبية ناعمة أعلى البطاقة -->
+                <div class="w-24 h-px mx-auto mb-6 bg-gradient-to-r from-transparent via-amber-300/60 to-transparent"></div>
+
+                <!-- نص المقطع الحالي -->
+                <div id="chapter-container" class="chapter-content text-center my-auto">
+                    <p id="chapter-title" class="font-amiri text-sm sm:text-base text-amber-200/75 mb-4 tracking-wide"></p>
+                    <p id="chapter-text" class="font-amiri text-xl sm:text-2xl leading-[2.1] text-pink-50/95 whitespace-pre-line"></p>
+                </div>
+
+                <!-- زخرفة ذهبية ناعمة أسفل البطاقة -->
+                <div class="w-16 h-px mx-auto mt-7 bg-gradient-to-r from-transparent via-pink-200/40 to-transparent"></div>
+            </div>
+
+            <!-- أزرار التنقل بين المقاطع -->
+            <div class="w-full flex items-center justify-between gap-3 mt-6 px-1">
+                <button id="btn-prev" class="luxury-btn px-5 py-2.5 rounded-full text-base sm:text-lg font-amiri min-w-[96px]">
+                    السابق
+                </button>
+
+                <div class="flex flex-col items-center gap-1.5">
+                    <span id="chapter-counter" class="text-xs sm:text-sm text-pink-200/70 font-amiri tracking-widest"></span>
+                    <button id="btn-show-all" class="text-xs sm:text-sm text-amber-200/80 hover:text-amber-100 underline underline-offset-4 font-amiri transition-colors cursor-pointer">
+                        عرض الرسالة كاملة
+                    </button>
+                </div>
+
+                <button id="btn-next" class="luxury-btn px-5 py-2.5 rounded-full text-base sm:text-lg font-amiri min-w-[116px]">
+                    التالي
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= الشاشة 3: الخاتمة المستقلة ================= -->
+    <section id="screen-finale" class="screen text-center">
+        <div class="relative flex flex-col items-center max-w-2xl w-full px-4">
+
+            <!-- الفيونكة المركزية مع الفراشة الطائرة نحوها -->
+            <div class="relative mb-10 bow-container">
+                <svg class="w-44 h-36 sm:w-56 sm:h-48" viewBox="0 0 260 210" fill="none">
+                    <path d="M120 105 C104 140, 82 170, 62 196 L88 184 L96 202 C110 172, 122 142, 130 112 Z" fill="url(#silkShadow)"/>
+                    <path d="M140 105 C156 140, 178 170, 198 196 L172 184 L164 202 C150 172, 138 142, 130 112 Z" fill="url(#silkShadow)"/>
+                    <path d="M122 105 C108 136, 86 168, 66 192 L89 181 L96 197 C109 169, 122 138, 129 109 Z" fill="url(#silkMain)"/>
+                    <path d="M138 105 C152 136, 174 168, 194 192 L171 181 L164 197 C151 169, 138 138, 131 109 Z" fill="url(#silkMain)"/>
+                    <path d="M122 88 C78 28, 18 34, 24 84 C30 130, 82 126, 122 100 Z" fill="url(#silkMain)"/>
+                    <path d="M116 90 C80 48, 36 52, 40 86 C43 114, 82 114, 116 96 Z" fill="url(#silkHighlight)"/>
+                    <path d="M138 88 C182 28, 242 34, 236 84 C230 130, 178 126, 138 100 Z" fill="url(#silkMain)"/>
+                    <path d="M144 90 C180 48, 224 52, 220 86 C217 114, 178 114, 144 96 Z" fill="url(#silkHighlight)"/>
+                    <rect x="114" y="74" width="32" height="34" rx="13" fill="url(#silkMain)"/>
+                    <ellipse cx="130" cy="84" rx="12" ry="6" fill="url(#silkHighlight)"/>
+                </svg>
+
+                <!-- الفراشة التي تطير نحو الفيونكة -->
+                <svg class="butterfly finale-butterfly-flight w-12 h-12 sm:w-14 sm:h-14" viewBox="0 0 64 64">
+                    <g class="wing-left">
+                        <path d="M32 32 C22 10, 4 12, 8 28 C10 38, 22 40, 32 34 Z" fill="url(#wingGrad)"/>
+                        <path d="M32 34 C22 38, 12 48, 18 56 C24 60, 30 48, 32 36 Z" fill="url(#wingGrad)" opacity="0.9"/>
+                    </g>
+                    <g class="wing-right">
+                        <path d="M32 32 C42 10, 60 12, 56 28 C54 38, 42 40, 32 34 Z" fill="url(#wingGrad)"/>
+                        <path d="M32 34 C42 38, 52 48, 46 56 C40 60, 34 48, 32 36 Z" fill="url(#wingGrad)" opacity="0.9"/>
+                    </g>
+                    <ellipse cx="32" cy="34" rx="1.6" ry="10" fill="#ffffff"/>
+                </svg>
+            </div>
+
+            <!-- العبارة الرئيسية -->
+            <h2 id="finale-main" class="font-amiri text-3xl sm:text-5xl leading-relaxed shimmer-text mb-6 fade-up-item">
+                أريد أشوف الخير بعيونج يا ريحانتي 🤍
+            </h2>
+
+            <!-- العبارة الفرعية -->
+            <p id="finale-sub" class="font-amiri text-xl sm:text-2xl text-pink-100/85 leading-relaxed mb-12 fade-up-item">
+                أحبج أكثر مما تكدر الكلمات توصف.
+            </p>
+
+            <!-- زر إعادة التجربة -->
+            <button id="btn-replay" class="luxury-btn px-7 py-2.5 rounded-full text-base sm:text-lg font-amiri fade-up-item">
+                أعيدي قراءة حكايتنا
+            </button>
+        </div>
+    </section>
+
+    <script>
+        /* =====================================================================
+           1. محتوى الرسالة الأصلية الكاملة حرفياً باللهجة العراقية (9 مقاطع)
+           ===================================================================== */
+        const messageSegments = [
+            {
+                title: "المقطع الأول",
+                text: `إلى فاطمتي وروحي وريحانتي 🤍
+فاطمتي وروحي وريحانتي...
+أريدج تقرين كلامي هذا بهدوء، وتخلّين كلشي ببالج على جهة، وتسمعيني بگلبج مو بعينج بس.`
+            },
+            {
+                title: "المقطع الثاني",
+                text: `أعرف إنج مو بأحسن حالاتج، وأعرف أكو أشياء بداخلج يمكن حتى الحچي عنها يتعبج، ويمكن مرات تبتسمين وبداخلج ألف شعور ما يعرف بيه أحد غير رب العالمين.
+بس أريدج تعرفين شغلة وحدة...
+إنتِ مو وحدج يا فاطمتي.`
+            },
+            {
+                title: "المقطع الثالث",
+                text: `آني مو جاي أطلب منج تكونين قوية بكل لحظة، ولا أريدج تبتسمين غصب، ولا تتظاهرين إنج بخير حتى ترضين اللي حولج.
+من حقج تتعبين، ومن حقج تضوجين، ومن حقج تبچين، ومن حقج تمرّين بأيام ما تعرفين شلون تتجاوزيها.
+بس مو من حق التعب يقنعج إن حياتج ما بيها حلو بعد.`
+            },
+            {
+                title: "المقطع الرابع",
+                text: `عيوني...
+أريد أسويلج من هاللحظة بداية جديدة، مو لأن كلشي راح يتغير بيوم وليلة، لا...
+لأنج تستاهلين تعيشين أيام أحلى من هاي الأيام، وتستاهلين تصحين من النوم وگلبج مرتاح، وتنامين وراسج خالي من كل هالأفكار اللي تتعبج.`
+            },
+            {
+                title: "المقطع الخامس",
+                text: `وأريد أوعدج بشغلة...
+ما راح أگولج إني أگدر أحل كل مشاكل الدنيا، ولا أگدر أمنع عنج كل حزن، بس أگدر أكون شخص ما تحتاجين تتصنعين وياه القوة، ولا تخافين من دمعتج، ولا تترددين من تحچين وياه.`
+            },
+            {
+                title: "المقطع السادس",
+                text: `خلّينا نبدأ من جديد يا فاطمتي...
+نرجع ضحكتج شويّة شويّة
+نهتم بتفاصيلج الصغيرة
+نسوي أيام حلوة تستاهل تنحفظ بالذاكرة
+ونخلّي للحياة مجال تفاجئنا بأشياء أجمل من اللي فقدنا الأمل بيها.`
+            },
+            {
+                title: "المقطع السابع",
+                text: `وأريدج تعرفين إن قيمتج مو مرتبطة بشكد تنجزين، ولا بشكد تتحملين، ولا بشكد ترضين الناس.
+إنتِ غالية لأن إنتِ وبس.
+وإذا الدنيا كلها ثگلت على گلبج، تعالي استريحي بگلبي.`
+            },
+            {
+                title: "المقطع الثامن",
+                text: `أحب أشوفج بخير، مو حتى أرتاح آني وبس، بل لأن راحتج تستاهل، ولأن ضحكتج تستاهل، ولأن فاطمتي تستاهل تعيش حياة حلوة تليق بروحها.
+وأخيراً عندي طلب منج...
+لا تستعجلين على نفسج، ولا تقسين عليها.
+تره بعد أكو أيام حلوة تنتظرج، وأريد أكون حاضر بيها، وأشوفج من أسعد الناس.`
+            },
+            {
+                title: "المقطع التاسع",
+                text: `يا روحي فاطمتي...
+أريد هالمرة مو بس أسمع منج إنج بخير...
+أريد أشوف الخير بعيونج.
+وأريد أشوف ضحكتج ترجع، وأشوف روحج تستعيد هدوءها، وأشوفج تحبين أيامچ من جديد.
+ريحانتي... اليوم وباجر وكل يوم أتمنى الج حياة تشبه جمال روحج 🤍`
+            }
+        ];
+
+        /* =====================================================================
+           2. إدارة الشاشات والتنقل السلس
+           ===================================================================== */
+        const screens = {
+            intro: document.getElementById('screen-intro'),
+            message: document.getElementById('screen-message'),
+            finale: document.getElementById('screen-finale')
+        };
+
+        let currentChapter = 0;
+        let isTransitioning = false;
+
+        function showScreen(targetKey) {
+            Object.values(screens).forEach(s => s.classList.remove('active'));
+            screens[targetKey].classList.add('active');
+
+            if (targetKey === 'finale') {
+                triggerFinaleReveal();
+            }
+        }
+
+        // تسلسل الظهور في شاشة البداية
+        function startIntroSequence() {
+            const sub = document.getElementById('intro-subtitle');
+            const text = document.getElementById('intro-text');
+            const btn = document.getElementById('btn-open');
+
+            sub.classList.remove('revealed');
+            text.classList.remove('revealed');
+            btn.classList.remove('revealed');
+
+            setTimeout(() => sub.classList.add('revealed'), 450);
+            setTimeout(() => text.classList.add('revealed'), 1100);
+            setTimeout(() => btn.classList.add('revealed'), 2100);
+        }
+
+        // تسلسل الظهور في شاشة الخاتمة
+        function triggerFinaleReveal() {
+            const main = document.getElementById('finale-main');
+            const sub = document.getElementById('finale-sub');
+            const replay = document.getElementById('btn-replay');
+
+            main.classList.remove('revealed');
+            sub.classList.remove('revealed');
+            replay.classList.remove('revealed');
+
+            setTimeout(() => main.classList.add('revealed'), 1800);
+            setTimeout(() => sub.classList.add('revealed'), 3200);
+            setTimeout(() => replay.classList.add('revealed'), 4400);
+        }
+
+        /* =====================================================================
+           3. عرض مقاطع الرسالة المتتابع
+           ===================================================================== */
+        const chapterContainer = document.getElementById('chapter-container');
+        const chapterTitle = document.getElementById('chapter-title');
+        const chapterText = document.getElementById('chapter-text');
+        const chapterCounter = document.getElementById('chapter-counter');
+        const progressDots = document.getElementById('progress-dots');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        const btnShowAll = document.getElementById('btn-show-all');
+        let isShowingAll = false;
+
+        function buildProgressDots() {
+            progressDots.innerHTML = '';
+            messageSegments.forEach((_, idx) => {
+                const dot = document.createElement('span');
+                dot.className = 'progress-dot' + (idx === currentChapter ? ' active' : '');
+                dot.style.cursor = 'pointer';
+                dot.addEventListener('click', () => {
+                    if (isTransitioning) return;
+                    isShowingAll = false;
+                    currentChapter = idx;
+                    renderChapter(currentChapter);
+                });
+                progressDots.appendChild(dot);
+            });
+        }
+
+        function renderChapter(index, instant = false) {
+            if (isTransitioning) return;
+            isTransitioning = true;
+
+            const applyContent = () => {
+                const item = messageSegments[index];
+                chapterTitle.textContent = item.title || '';
+                chapterText.textContent = item.text;
+                chapterText.className = 'font-amiri text-xl sm:text-2xl leading-[2.1] text-pink-50/95 whitespace-pre-line';
+                chapterContainer.parentElement.style.maxHeight = 'none';
+                chapterContainer.parentElement.style.overflowY = 'hidden';
+                chapterCounter.textContent = `${index + 1} / ${messageSegments.length}`;
+                btnShowAll.textContent = 'عرض الرسالة كاملة';
+
+                // تحديث النقاط
+                Array.from(progressDots.children).forEach((dot, i) => {
+                    dot.classList.toggle('active', i === index);
+                });
+
+                // تحديث أزرار التنقل
+                btnPrev.disabled = index === 0;
+                btnNext.textContent = (index === messageSegments.length - 1)
+                    ? 'إلى الخاتمة 🤍'
+                    : 'التالي';
+
+                requestAnimationFrame(() => {
+                    chapterContainer.classList.add('visible');
+                    isTransitioning = false;
+                });
+            };
+
+            if (instant) {
+                chapterContainer.classList.remove('visible');
+                setTimeout(applyContent, 200);
+            } else {
+                chapterContainer.classList.remove('visible');
+                setTimeout(applyContent, 450);
+            }
+        }
+
+        function renderAllMessage() {
+            if (isTransitioning) return;
+            isTransitioning = true;
+            chapterContainer.classList.remove('visible');
+            setTimeout(() => {
+                chapterTitle.textContent = 'الرسالة كاملة';
+                chapterText.textContent = messageSegments.map(s => s.text).join('\n\n');
+                chapterText.className = 'font-amiri text-lg sm:text-xl leading-[2.1] text-pink-50/95 whitespace-pre-line text-right';
+                chapterContainer.parentElement.style.maxHeight = '58vh';
+                chapterContainer.parentElement.style.overflowY = 'auto';
+                chapterCounter.textContent = 'كاملة';
+                btnShowAll.textContent = 'العودة للعرض المتتابع';
+                btnPrev.disabled = true;
+                btnNext.textContent = 'إلى الخاتمة 🤍';
+                requestAnimationFrame(() => {
+                    chapterContainer.classList.add('visible');
+                    isTransitioning = false;
+                });
+            }, 400);
+        }
+
+        // أحداث الأزرار
+        document.getElementById('btn-open').addEventListener('click', () => {
+            currentChapter = 0;
+            isShowingAll = false;
+            buildProgressDots();
+            showScreen('message');
+            setTimeout(() => renderChapter(0, true), 500);
+            spawnSubtleHeart();
+        });
+
+        btnShowAll.addEventListener('click', () => {
+            isShowingAll = !isShowingAll;
+            if (isShowingAll) {
+                renderAllMessage();
+            } else {
+                renderChapter(currentChapter);
+            }
+        });
+
+        btnPrev.addEventListener('click', () => {
+            if (isShowingAll) return;
+            if (currentChapter > 0 && !isTransitioning) {
+                currentChapter--;
+                renderChapter(currentChapter);
+            }
+        });
+
+        btnNext.addEventListener('click', () => {
+            if (isTransitioning) return;
+            if (isShowingAll || currentChapter >= messageSegments.length - 1) {
+                showScreen('finale');
+                spawnSubtleHeart();
+            } else {
+                currentChapter++;
+                renderChapter(currentChapter);
+            }
+        });
+
+        document.getElementById('btn-replay').addEventListener('click', () => {
+            isShowingAll = false;
+            currentChapter = 0;
+            showScreen('intro');
+            setTimeout(startIntroSequence, 350);
+        });
+
+        /* =====================================================================
+           4. قلوب مضيئة تظهر بهدوء وبشكل محدود
+           ===================================================================== */
+        function spawnSubtleHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'subtle-heart';
+            heart.textContent = '🤍';
+            heart.style.left = (15 + Math.random() * 70) + 'vw';
+            heart.style.bottom = (8 + Math.random() * 18) + 'vh';
+            heart.style.fontSize = (14 + Math.random() * 12) + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6200);
+        }
+
+        setInterval(() => {
+            if (Math.random() < 0.45) spawnSubtleHeart();
+        }, 7000);
+
+        /* =====================================================================
+           5. كانفاس بتلات الورد المتساقطة وجزيئات الضوء (أداء خفيف وسلس)
+           ===================================================================== */
+        const canvas = document.getElementById('atmosphere-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let petals = [];
+        let dust = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function createPetal(randomY = false) {
+            return {
+                x: Math.random() * width,
+                y: randomY ? Math.random() * height : -20 - Math.random() * 40,
+                size: 5 + Math.random() * 7,
+                speedY: 0.45 + Math.random() * 0.75,
+                speedX: -0.25 + Math.random() * 0.5,
+                sway: Math.random() * Math.PI * 2,
+                swaySpeed: 0.008 + Math.random() * 0.015,
+                rot: Math.random() * Math.PI * 2,
+                rotSpeed: -0.015 + Math.random() * 0.03,
+                alpha: 0.25 + Math.random() * 0.4
+            };
+        }
+
+        function createDust() {
+            return {
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: 0.8 + Math.random() * 1.8,
+                speedY: -0.12 - Math.random() * 0.25,
+                alpha: 0.12 + Math.random() * 0.45,
+                gold: Math.random() > 0.45,
+                twinkle: Math.random() * Math.PI * 2
+            };
+        }
+
+        const petalCount = Math.min(26, Math.floor(window.innerWidth / 42) + 8);
+        const dustCount = Math.min(38, Math.floor(window.innerWidth / 30) + 12);
+
+        for (let i = 0; i < petalCount; i++) petals.push(createPetal(true));
+        for (let i = 0; i < dustCount; i++) dust.push(createDust());
+
+        function drawAtmosphere() {
+            ctx.clearRect(0, 0, width, height);
+
+            // رسم جزيئات الضوء الذهبية والوردية
+            dust.forEach(p => {
+                p.y += p.speedY;
+                p.twinkle += 0.025;
+                if (p.y < -10) {
+                    p.y = height + 10;
+                    p.x = Math.random() * width;
+                }
+                const a = p.alpha * (0.65 + 0.35 * Math.sin(p.twinkle));
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = p.gold
+                    ? `rgba(212, 175, 55, ${a})`
+                    : `rgba(244, 182, 194, ${a})`;
+                ctx.fill();
+            });
+
+            // رسم بتلات الورد الناعمة
+            petals.forEach((p, idx) => {
+                p.sway += p.swaySpeed;
+                p.x += p.speedX + Math.sin(p.sway) * 0.45;
+                p.y += p.speedY;
+                p.rot += p.rotSpeed;
+
+                if (p.y > height + 25) {
+                    petals[idx] = createPetal(false);
+                }
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                ctx.scale(1, 0.72 + 0.28 * Math.sin(p.sway * 1.4));
+
+                ctx.beginPath();
+                ctx.moveTo(0, -p.size);
+                ctx.bezierCurveTo(p.size, -p.size * 0.6, p.size * 0.9, p.size * 0.9, 0, p.size);
+                ctx.bezierCurveTo(-p.size * 0.9, p.size * 0.9, -p.size, -p.size * 0.6, 0, -p.size);
+
+                const grad = ctx.createRadialGradient(0, 0, 1, 0, 0, p.size);
+                grad.addColorStop(0, `rgba(255, 224, 232, ${p.alpha})`);
+                grad.addColorStop(1, `rgba(207, 111, 135, ${p.alpha * 0.35})`);
+                ctx.fillStyle = grad;
+                ctx.fill();
+                ctx.restore();
+            });
+
+            requestAnimationFrame(drawAtmosphere);
+        }
+
+        /* =====================================================================
+           6. مولّد موسيقى بيانو رومانسية هادئة (Web Audio API) - بدون ملفات خارجية
+           ===================================================================== */
+        let audioCtx = null;
+        let isAudioPlaying = false;
+        let melodyTimer = null;
+        let masterGain = null;
+
+        // تآلفات بيانو هادئة ورومانسية (Am - F - C - G)
+        const pianoChords = [
+            [220.00, 261.63, 329.63, 392.00],
+            [174.61, 220.00, 261.63, 329.63],
+            [130.81, 196.00, 261.63, 329.63],
+            [196.00, 246.94, 293.66, 392.00]
+        ];
+        let chordIdx = 0;
+
+        function playPianoNote(freq, startTime, duration = 4.2, gainValue = 0.08) {
+            if (!audioCtx || !masterGain) return;
+            const osc = audioCtx.createOscillator();
+            const overtone = audioCtx.createOscillator();
+            const noteGain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, startTime);
+
+            overtone.type = 'triangle';
+            overtone.frequency.setValueAtTime(freq * 2, startTime);
+
+            const overtoneGain = audioCtx.createGain();
+            overtoneGain.gain.setValueAtTime(0.08, startTime);
+
+            noteGain.gain.setValueAtTime(0.0001, startTime);
+            noteGain.gain.exponentialRampToValueAtTime(gainValue, startTime + 0.08);
+            noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+            osc.connect(noteGain);
+            overtone.connect(overtoneGain);
+            overtoneGain.connect(noteGain);
+            noteGain.connect(masterGain);
+
+            osc.start(startTime);
+            overtone.start(startTime);
+            osc.stop(startTime + duration + 0.1);
+            overtone.stop(startTime + duration + 0.1);
+        }
+
+        function scheduleChord() {
+            if (!isAudioPlaying || !audioCtx) return;
+            const now = audioCtx.currentTime;
+            const chord = pianoChords[chordIdx % pianoChords.length];
+            chord.forEach((freq, i) => {
+                playPianoNote(freq, now + i * 0.48, 4.8, 0.07 - i * 0.008);
+            });
+            chordIdx++;
+        }
+
+        const audioToggleBtn = document.getElementById('audio-toggle');
+        const audioLabel = document.getElementById('audio-label');
+
+        audioToggleBtn.addEventListener('click', () => {
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContextClass();
+                    masterGain = audioCtx.createGain();
+                    masterGain.gain.value = 0.7;
+                    masterGain.connect(audioCtx.destination);
+                }
+
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                isAudioPlaying = !isAudioPlaying;
+                if (isAudioPlaying) {
+                    audioToggleBtn.classList.remove('audio-muted');
+                    audioToggleBtn.classList.add('audio-playing');
+                    audioLabel.textContent = 'إيقاف الموسيقى';
+                    scheduleChord();
+                    melodyTimer = setInterval(scheduleChord, 4200);
+                } else {
+                    audioToggleBtn.classList.add('audio-muted');
+                    audioToggleBtn.classList.remove('audio-playing');
+                    audioLabel.textContent = 'موسيقى هادئة';
+                    clearInterval(melodyTimer);
+                }
+            } catch (e) {
+                console.warn('Audio playback not supported:', e);
+            }
+        });
+
+        /* =====================================================================
+           7. تشغيل التجربة عند تحميل الصفحة
+           ===================================================================== */
+        window.addEventListener('load', () => {
+            drawAtmosphere();
+            startIntroSequence();
+        });
+    </script>
+</body>
+</html>
